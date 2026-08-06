@@ -1,0 +1,17 @@
+baseline	ok	105138	0.5	23.97	38.69	
+b3a	ok	106852	0.4	19.08	39.32	--loss-impl fused
+b3b	ok	107730	0.7	13.22	39.64	--loss-impl fused --no-logits-float
+b4a_fused	ok	109227	0.3	23.97	40.19	--optim-impl fused
+b4b_foreach	ok	109531	0.6	23.97	40.31	--optim-impl foreach
+c1_k1_fusedloss	ok	106707	0.5	19.08	39.27	--loss-impl fused
+c1_k2	ok	119156	0.2	56.76	43.85	--loss-impl fused --ac-every-n 2
+c1_k4	OOM	-	-	-	-	--loss-impl fused --ac-every-n 4
+c1_off	OOM	-	-	-	-	--loss-impl fused --no-activation-checkpoint
+c5_noreshard	ok	106998	0.7	21.94	39.37	--loss-impl fused --no-reshard-after-forward
+c2_mb48	ok	110557	0.4	27.53	40.68	mb=48 --loss-impl fused
+c2_mb64	ok	112912	0.1	35.98	41.55	mb=64 --loss-impl fused
+c4_ctx2048	ok	101738	0.4	19.08	37.44	mb=16 ctx=2048 --loss-impl fused
+c3_root	ok	113319	1.0	18.79	41.70	--loss-impl fused --compile-scope root
+c3_nocompile	ok	70786	0.4	19.08	26.05	no-compile --loss-impl fused
+combined_b3a_b4a	ok	111551	0.6	19.08	41.05	--loss-impl fused --optim-impl fused
+combined_all	ok	118083	0.0	18.79	43.45	--loss-impl fused --optim-impl fused --compile-scope root

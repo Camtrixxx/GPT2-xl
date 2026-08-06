@@ -1,0 +1,26 @@
+{"type": "train", "step": 10, "wall": 124.5, "loss": 9.6372, "lr": 4e-05, "tok_per_s": 21061}
+{"type": "train", "step": 20, "wall": 246.9, "loss": 8.4028, "lr": 8e-05, "tok_per_s": 21235}
+{"type": "train", "step": 30, "wall": 369.3, "loss": 7.8307, "lr": 0.00012, "tok_per_s": 21295}
+{"type": "train", "step": 40, "wall": 491.7, "loss": 7.615, "lr": 0.00016, "tok_per_s": 21324}
+{"type": "train", "step": 50, "wall": 614.2, "loss": 7.5152, "lr": 0.0002, "tok_per_s": 21339}
+{"type": "train", "step": 60, "wall": 736.7, "loss": 7.3178, "lr": 0.00019803328406604252, "tok_per_s": 21350}
+{"type": "train", "step": 70, "wall": 859.1, "loss": 7.1447, "lr": 0.00019221909118783407, "tok_per_s": 21359}
+{"type": "train", "step": 80, "wall": 981.6, "loss": 6.983, "lr": 0.00018281152949374527, "tok_per_s": 21365}
+{"type": "train", "step": 90, "wall": 1104.0, "loss": 6.7738, "lr": 0.00017022175457229725, "tok_per_s": 21370}
+{"type": "train", "step": 100, "wall": 1226.5, "loss": 6.6307, "lr": 0.000155, "tok_per_s": 21373}
+{"type": "eval", "step": 100, "wall": 1232.1, "val_loss": 6.5651}
+{"type": "checkpoint", "step": 100}
+{"type": "train", "step": 110, "wall": 1368.5, "loss": 6.519, "lr": 0.0001378115294937453, "tok_per_s": 21071}
+{"type": "train", "step": 120, "wall": 1491.7, "loss": 6.4422, "lr": 0.00011940756169408883, "tok_per_s": 21088}
+{"type": "train", "step": 130, "wall": 1614.9, "loss": 6.3526, "lr": 0.00010059243830591121, "tok_per_s": 21103}
+{"type": "train", "step": 140, "wall": 1738.1, "loss": 6.2832, "lr": 8.218847050625475e-05, "tok_per_s": 21116}
+{"type": "train", "step": 150, "wall": 1861.2, "loss": 6.2063, "lr": 6.500000000000002e-05, "tok_per_s": 21127}
+{"type": "train", "step": 160, "wall": 1984.4, "loss": 6.163, "lr": 4.977824542770279e-05, "tok_per_s": 21136}
+{"type": "train", "step": 170, "wall": 2107.6, "loss": 6.105, "lr": 3.718847050625474e-05, "tok_per_s": 21145}
+{"type": "train", "step": 180, "wall": 2230.7, "loss": 6.0725, "lr": 2.7780908812165912e-05, "tok_per_s": 21153}
+{"type": "train", "step": 190, "wall": 2353.9, "loss": 6.0607, "lr": 2.196671593395749e-05, "tok_per_s": 21159}
+{"type": "train", "step": 200, "wall": 2477.0, "loss": 6.0299, "lr": 2e-05, "tok_per_s": 21166}
+{"type": "eval", "step": 200, "wall": 2482.6, "val_loss": 6.0117}
+{"type": "checkpoint", "step": 200}
+{"type": "final", "step": 200, "best_val": 6.011657893657684}
+{"type": "train", "step": 205, "wall": 62.7, "loss": 5.9666, "lr": 2.043337459950229e-05, "tok_per_s": 20900}

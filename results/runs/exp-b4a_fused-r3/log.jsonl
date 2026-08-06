@@ -1,0 +1,9 @@
+{"type": "train", "step": 10, "wall": 32.8, "loss": 9.6366, "lr": 4e-05, "tok_per_s": 79964, "grad_norm": 2.9651, "max_mem_gb": 23.97}
+{"type": "train", "step": 20, "wall": 56.5, "loss": 8.4024, "lr": 8e-05, "tok_per_s": 92755, "grad_norm": 1.2977, "max_mem_gb": 23.97}
+{"type": "train", "step": 30, "wall": 80.4, "loss": 7.8305, "lr": 0.00012, "tok_per_s": 97821, "grad_norm": 0.7505, "max_mem_gb": 23.97}
+{"type": "train", "step": 40, "wall": 104.3, "loss": 7.6163, "lr": 0.00016, "tok_per_s": 100534, "grad_norm": 0.6374, "max_mem_gb": 23.97}
+{"type": "train", "step": 50, "wall": 128.2, "loss": 7.5131, "lr": 0.0002, "tok_per_s": 102227, "grad_norm": 1.3781, "max_mem_gb": 23.97}
+{"type": "train", "step": 60, "wall": 152.2, "loss": 7.3305, "lr": 2e-05, "tok_per_s": 103353, "grad_norm": 1.0416, "max_mem_gb": 23.97}
+{"type": "eval", "step": 60, "wall": 162.1, "val_loss": 7.2754}
+{"type": "checkpoint", "step": 60}
+{"type": "final", "step": 60, "best_val": 7.275439649820328}

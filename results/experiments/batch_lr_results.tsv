@@ -1,0 +1,5 @@
+label	mb	global_tok	lr	steps	status	final_val	wall_s	tok_per_s
+baseline	32	262144	2e-4	2000	ok	3.5187	4772.3	110291
+sqrt15	48	393216	2.45e-4	1333	ok	3.6196	4840.4	108888
+sqrt2	64	524288	2.83e-4	1000	ok	3.7523	4939.1	106936
+linear	64	524288	4e-4	1000	ok	3.633	4923.8	107273

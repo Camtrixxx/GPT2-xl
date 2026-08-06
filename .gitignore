@@ -1,0 +1,55 @@
+# 训练产物:可重新生成或体积过大,一律不入库。
+# 结论请写进 docs/ 和 results/,不要依赖这里的文件。
+#
+# ⚠️ 注意:gitignore 只把行首的 # 当注释。写成 `*.bin  # 说明` 的话,整行会被当成
+# 一个含空格和 # 的字面 pattern,规则静默失效 —— 所以本文件的注释一律单独占一行。
+
+# 脚本默认输出目录:checkpoint、profiler trace、plot、*.log
+out/
+# profiler trace,单个可达数百 MB
+prof/
+# tokenize 后的 token 流(fineweb_train.bin 单个 19 GB)
+*.bin
+*.npy
+# checkpoint.pt(1.53B 模型单个 6.3 GB)
+*.pt
+# DCP 分片 checkpoint,以及它同目录写的索引(.metadata 不匹配 *.distcp,必须单列)
+*.distcp
+.metadata
+# torch.cuda.memory._dump_snapshot 的输出(A2 实验)
+*.pickle
+*.json.gz
+*.log
+
+# uv.lock 刻意入库(故不在上面之列):README 里那条 CUDA 12.8 / cu128 wheel 的坑,
+# 靠锁定确切版本才能真正避免。可复现优先于"锁文件会变"的顾虑。
+
+# Python 与工具缓存
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# 编辑器与操作系统
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# 本机专属的 Claude Code 配置
+.claude/settings.local.json
+
+# data/ 下是指向真实数据的软链,软链本身入库无意义(路径写死在别人机器上)。
+# 但 data/README.md 要入库,否则新克隆连这个目录都不存在,报错会很莫名。
+data/*
+!data/README.md
+
+# results/ 是刻意入库的:里面只有 config.json / log.jsonl / *.tsv,
+# 102 个 run 合计 2.8 MB。下面这条排除掉软链进来的完整 run 目录
+# (xl-full-full → 24 GB 真实 checkpoint;同名去掉后缀的 results/runs/xl-full
+#  是手工归档的轻量副本,要入库)。
+results/runs/xl-full-full

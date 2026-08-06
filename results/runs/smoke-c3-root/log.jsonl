@@ -1,0 +1,5 @@
+{"type": "train", "step": 3, "wall": 14.2, "loss": 10.3946, "lr": 8.681980515339464e-05, "tok_per_s": 216, "grad_norm": 1.9198, "max_mem_gb": 0.34}
+{"type": "train", "step": 6, "wall": 14.4, "loss": 10.3537, "lr": 1e-05, "tok_per_s": 428, "grad_norm": 1.9128, "max_mem_gb": 0.34}
+{"type": "eval", "step": 6, "wall": 16.6, "val_loss": 10.373}
+{"type": "checkpoint", "step": 6}
+{"type": "final", "step": 6, "best_val": 10.372959971427917}

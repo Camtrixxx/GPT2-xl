@@ -1,0 +1,45 @@
+[project]
+name = "gpt2xl"
+version = "1.0.0"
+description = "从零预训练 GPT-2 XL(1.53B):8 卡 FSDP2、FineWeb-Edu、MFU 43.5%"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+
+# 只列训练主线真正 import 的包。上游作业仓库的 18 项依赖里,
+# wandb/tqdm/psutil/tiktoken/einx/jaxtyping/huggingface-hub/pytest 都是作业
+# 其他部分用的,这里全部去掉 —— 少一个依赖少一个换机器时的坑。
+dependencies = [
+    "torch~=2.11.0",
+    "numpy>=2.4",
+    "einops>=0.8",      # model_xl.py 的 einsum / rearrange
+    "regex>=2026.3.32", # tokenizer.py 的 GPT-2 预分词正则(builtin re 不支持)
+    "pyarrow>=25.0.0",  # encode_fineweb.py 读 parquet
+    "matplotlib>=3.9",  # plot_curves.py
+]
+
+[build-system]
+requires = ["uv_build>=0.11.0,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "gpt2xl"
+module-root = ""
+
+[tool.uv]
+package = true
+python-preference = "managed"
+
+# ⚠️ 换机器时最容易踩的一条:本机驱动是 CUDA 12.8,而 PyPI 默认的 torch 2.11
+# wheel 捆绑 CUDA 13 运行时,装上之后 torch.cuda.is_available() 直接 False。
+# 必须从 pytorch 官方 cu128 index 装,下面的 index 配置就是为此存在的。
+# 实测环境:Python 3.13.14 / torch 2.11.0+cu128 / 8×A800-80GB。
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[tool.ruff]
+line-length = 120
